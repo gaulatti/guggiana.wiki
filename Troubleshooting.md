@@ -1,9 +1,3 @@
-# **Troubleshooting Guide for AWS CDK Deployment Issues** 🚀
-
-This guide provides solutions to common issues encountered during the deployment of AWS Cloud Development Kit (CDK) applications. It is tailored for the project utilizing **TypeScript** and **AWS CDK** framework, as evidenced by the file structure and dependencies.
-
----
-
 ## **Index** 📋
 1. [Common Issues and Solutions](#common-issues-and-solutions)
    - [Missing Permissions Error During `cdk deploy`](#missing-permissions-error-during-cdk-deploy)
