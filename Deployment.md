@@ -87,6 +87,21 @@ The application relies on environment variables for dynamic configuration:
 
 ### **5. Conclusion** 🎉
 
-This application is a robust and scalable solution designed to process content into speech using AWS services. It integrates well into larger systems and supports multiple stages of deployment. With its modular design and reliance on AWS CDK, it ensures ease of maintenance and extensibility. 
+This application is a robust and scalable solution designed to process content into speech using AWS services. It integrates well into larger systems and supports multiple stages of deployment. With its modular design and reliance on AWS CDK, it ensures ease of maintenance and extensibility.
 
 The deployment environment is flexible, making it suitable for diverse use cases in media processing, content delivery, and beyond.
+
+---
+
+### **6. Observability deployment dependency**
+
+Guggiana's application Lambdas emit AWS Embedded Metric Format events into
+their private CloudWatch Logs streams. Deployment does not expose a public
+metrics endpoint. The central `gaulatti/prometheus` stack is responsible for
+collecting the `Gaulatti/Guggiana` CloudWatch namespace with read-only IAM
+permissions and exporting it to Prometheus. Dashboards and alerts are managed
+there, not in this repository.
+
+Every application Lambda receives the controlled `GUGGIANA_BUILD_VERSION`
+environment value. Keep that value aligned with the deployed package version so
+the `guggiana_build_identity` metric identifies the running build.

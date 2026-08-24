@@ -4,6 +4,7 @@
 3. **Technical Overview**
 4. **Key Components**
 5. **Real-World Benefits** 🌍
+6. **[Observability](Observability)**
 
 ---
 
